@@ -21,7 +21,9 @@ public abstract class ChatScreenMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"), cancellable = true)
-    private void translatorpp$onExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void translatorpp$onExtractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         String text = ((ChatComponentAccessor) this.minecraft.gui.hud.getChat()).translatorpp$getMessageContentAt(mouseX, mouseY);
         TranslationKit.getInstance().setHoveredText(text);
 

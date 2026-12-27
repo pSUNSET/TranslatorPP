@@ -2,14 +2,14 @@ package net.psunset.translatorpp.command;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Supplier;
 
-public interface ClientCommandSourceStack extends SharedSuggestionProvider {
+public interface ClientCommandSourceStack extends SuggestionContext {
     void tpp$sendFeedback(Component message);
 
     void tpp$sendFeedback(Supplier<Component> message, boolean broadcast);

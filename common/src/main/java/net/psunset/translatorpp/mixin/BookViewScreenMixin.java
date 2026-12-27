@@ -43,7 +43,9 @@ public abstract class BookViewScreenMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"), cancellable = true)
-    private void translatorpp$onExtractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void translatorpp$onExtractRenderState(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
         if (mouseX >= this.backgroundLeft() && mouseX <= this.backgroundLeft() + IMAGE_WIDTH &&
                 mouseY >= this.backgroundTop() && mouseY <= this.backgroundTop() + IMAGE_HEIGHT) {
             var translated = this.bookAccess.getPage(this.currentPage).getString();
